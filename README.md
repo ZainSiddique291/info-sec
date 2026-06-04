@@ -94,26 +94,7 @@ python main.py
 
 *Note: If MongoDB is offline, the app displays a red status banner and falls back to offline mode so you can still demonstrate encryption/decryption using passwords or keyfiles!*
 
----
 
-## 🎤 Presentation Flow (2 Students)
-
-For university evaluations, split the presentation as follows:
-
-### 👤 Student 1: Slides & Theoretical Concepts
-1. **Introduction**: Problem Statement (confidentiality, integrity, unauthorized file access).
-2. **Project Objectives**: Securing file storages, preventing tampering, and recording a tamper-proof log history.
-3. **Cryptographic Foundations**:
-   - AES-256-GCM (What is GCM? Why is it better than CBC? What is AEAD?).
-   - Key Derivation Functions: How PBKDF2HMAC protects weak user passwords.
-4. **Architecture Design**: Detail the data flow from Plaintext + Password/Key to Ciphertext and Database schema logs.
-
-### 👤 Student 2: Implementation & Live Demo
-1. **Source Code Walkthrough**:
-   - Show [crypto_engine.py](file:///d:/info-sec%20project/crypto_engine.py) to explain GCM tag appending.
-   - Show [database.py](file:///d:/info-sec%20project/database.py) to showcase MongoDB localhost CRUD queries.
-2. **Live Demonstration**:
-   - **First Run**: Setup the Master Password.
    - **Password-Based Encryption**: Encrypt a text file or PDF, attempt to open the `.enc` file (show it is unreadable), and then decrypt it using the password.
    - **Tamper Demonstration**: Edit a single character inside the `.enc` file (corrupting it) and attempt decryption. Show the error handled by GCM integrity verification!
    - **Keyfile Generation**: Generate a `.key` file and encrypt a file using it.
